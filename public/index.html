@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Cloud Service Catalog</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #142b4a;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: white;
+            margin: 40px auto;
+            padding: 30px;
+            width: 80%;
+            max-width: 700px;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Enterprise Cloud Service Catalog</h1>
+        <p>Explore cloud services and system information</p>
+    </header>
+
+    <div class="container">
+        <h2>Student Details</h2>
+
+        <p><strong>Name:</strong> ANSUJA FRANCIS</p>
+        <p><strong>Roll Number:</strong> 2648014</p>
+
+        <h2>Cloud API Services</h2>
+
+        <p>Click the buttons below to view the API responses.</p>
+
+        <button onclick="window.location.href='/api/services'">
+            View Cloud Services
+        </button>
+
+        <button onclick="window.location.href='/api/status'">
+            View System Status
+        </button>
+    </div>
+
+    <footer>
+        <p>Node.js | Express | Cloud Deployment</p>
+    </footer>
+
+</body>
+</html>
