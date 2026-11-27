@@ -1,14 +1,20 @@
 
 const express = require('express');
+const path = require('path');
 
 const app = express();
 
 // Local port: 8080
-// Cloud deployment: uses the port assigned by the platform
+// Vercel: uses its cloud environment
 const PORT = process.env.PORT || 8080;
 
-// Serve HTML files from the public folder
-app.use(express.static('public'));
+// Serve static files locally
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Homepage
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 // API 1: Cloud Services
 app.get('/api/services', (req, res) => {
@@ -51,7 +57,13 @@ app.get('/api/status', (req, res) => {
     });
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+// Start server locally
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+// Export Express app for Vercel
+module.exports = app;
+
